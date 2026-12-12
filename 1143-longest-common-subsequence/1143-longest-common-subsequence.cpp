@@ -20,18 +20,34 @@ public:
     //     memset(dp, -1, sizeof(dp));
     //    return solve(0, 0, text1, text2);
 
-    // Approach- top down 
-    vector<vector<int>>dp1(n1+1, vector<int>(n2+1, 0));
+    // // Approach- top down using 2D vector
+    // vector<vector<int>>dp1(n1+1, vector<int>(n2+1, 0));
+    //  for(int i=n1-1; i>=0; i--){
+    //     for(int j=n2-1; j>=0; j--){
+    //         if(text1[i]==text2[j]){
+    //             dp1[i][j]= 1+ dp1[i+1][j+1];
+    //         }
+    //         else{
+    //             dp1[i][j] = max(dp1[i][j+1], dp1[i+1][j]);
+    //         }
+    //     }
+    //  }
+    //  return dp1[0][0];
+
+    // Approach3- top down using 1D vector
+    vector<int>curr(n2+1, 0);
+    vector<int>next(n2+1, 0);
      for(int i=n1-1; i>=0; i--){
         for(int j=n2-1; j>=0; j--){
             if(text1[i]==text2[j]){
-                dp1[i][j]= 1+ dp1[i+1][j+1];
+                curr[j]= 1+ next[j+1];
             }
             else{
-                dp1[i][j] = max(dp1[i][j+1], dp1[i+1][j]);
+                curr[j] = max(curr[j+1], next[j]);
             }
         }
+        next = curr;
      }
-     return dp1[0][0];
+     return next[0];
     }
 };
