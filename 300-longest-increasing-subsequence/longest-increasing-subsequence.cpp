@@ -14,7 +14,21 @@ public:
     }
     int lengthOfLIS(vector<int>& nums) {
         n = nums.size();
-        memset(dp, -1, sizeof(dp));
-        return solve(0, -1, nums);
+        // memset(dp, -1, sizeof(dp));
+        // return solve(0, -1, nums);
+
+        // Approach-2: Top down 
+        vector<vector<int>>dp1(n+1, vector<int>(n+1, 0));
+        for(int curr=n-1; curr>=0; curr--){
+            for(int prev=curr-1; prev>=-1; prev--){
+              int notTake = dp1[curr+1][prev+1];
+              int take=0;
+              if(prev==-1 || nums[curr]>nums[prev]){
+                take = 1 + dp1[curr+1][curr+1];
+              }
+              dp1[curr][prev+1] = max(take, notTake);
+            }
+        }
+        return dp1[0][0];
     }
 };
