@@ -1,30 +1,27 @@
 class Solution {
 public:
-    int dp[300];
-    bool solve(int i, string &s, set<string>& wordDict){
-        if(i==s.size()){
-            return 1;
-        }
-        string temp;
-        if(dp[i]!=-1){
-            return dp[i];
-        }
-        for(int j=i; j<s.size(); j++){
-            temp+= s[j];
-            if(wordDict.find(temp)!=wordDict.end()){
-                if(solve(j+1, s, wordDict)){
-                    return dp[i]=1;
-                }
+    unordered_set<string>st;
+    int n;
+    int dp[301];
+    bool solve(int idx, string s){
+        if(idx>=n) return true;
+        if(st.find(s)!=st.end()) return true;
+        if(dp[idx]!=-1) return dp[idx];
+
+        for(int len=1; len<=n; len++){
+            string temp = s.substr(idx, len);
+            if(st.find(temp)!=st.end() && solve(idx+len, s)){
+                return  dp[idx] = true;
             }
         }
-        return dp[i]= 0;
+        return dp[idx] = false;
     }
     bool wordBreak(string s, vector<string>& wordDict) {
-       set<string>word;
-        for(auto a: wordDict){
-            word.insert(a);
+        n= s.length();
+        for(auto str: wordDict){
+            st.insert(str);
         }
-        memset(dp, -1, sizeof dp);
-       return solve(0, s, word);
+        memset(dp, -1, sizeof(dp));
+        return solve(0, s);
     }
 };
